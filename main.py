@@ -1,6 +1,6 @@
 import numpy as np
 from activations import Sigmoid
-from neuron import LinearLayer
+from layer import LinearLayer
 from util import Sequential
 
 sequential = Sequential(
