@@ -7,3 +7,8 @@ class Sequential:
         for layer in self.sequence:
             x = layer(x)
         return x
+    
+    def backward(self, grad):
+        for layer in reversed(self.sequence):
+            grad = layer.backward(grad)
+            print(grad)
