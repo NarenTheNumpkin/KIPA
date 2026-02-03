@@ -2,6 +2,8 @@ import numpy as np
     
 class LinearLayer:
     def __init__(self, in_: int, out_: int):
+        self.in_ = in_
+        self.out_ = out_
         self.weights = np.random.normal(loc=0.0, scale=1.0, size=(out_,in_))
         self.bias = np.random.normal(loc=0.0, scale=1.0, size=(1, out_))
         self.x = 0
@@ -19,3 +21,8 @@ class LinearLayer:
 
     def __call__(self, *args, **kwds):
         return self.forward(args[0])
+    
+    def __repr__(self):
+        return(
+            f"LinearLayer({self.in_}, {self.out_})"
+        )

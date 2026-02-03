@@ -14,6 +14,11 @@ class Sigmoid:
     def __call__(self, *args, **kwds):
         return self.forward(args[0])
     
+    def __repr__(self):
+        return (
+            f"Sigmoid()"
+        )
+    
 class ReLU:
     def __init__(self):
         self.out = 0
@@ -21,8 +26,16 @@ class ReLU:
     def forward(self, x):
         return np.maximum(0, x)
     
+    def backward(self, x):
+        return (x if x > 0 else 0)
+    
     def __call__(self, *args, **kwds):
         return self.forward(args[0])
+    
+    def __repr__(self):
+        return (
+            f"ReLU()"
+        )
 
 class Softmax:
     def __init__(self):
@@ -33,3 +46,8 @@ class Softmax:
 
     def __call__(self, *args, **kwds):
         return self.forward(args[0])
+    
+    def __repr__(self):
+        return (
+            f"Softmax()"
+        )
